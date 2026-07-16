@@ -1,5 +1,13 @@
 <?php
 
+session_start();
+
+// Sécurité : si l'utilisateur n'est pas connecté, redirection
+if (!isset($_SESSION['user'])) {
+    header('Location: login.php');
+    exit();
+}
+
 // 1. Connexion et modèles
 require_once 'config/db.php';
 require_once 'model/article_model.php';

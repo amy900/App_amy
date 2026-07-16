@@ -29,6 +29,30 @@
                     </a>
                 </li>
             <?php endforeach; ?>
+
+            <?php
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            
+            if (isset($_SESSION['user'])): ?>
+                <li>
+                    <a href="admin.php" class="<?= $categorie_active === 'admin' ? 'active-categorie' : '' ?>">
+                        Admin
+                    </a>
+                </li>
+                <li>
+                    <a href="logout.php" class="logout-link">
+                        Déconnexion (<?= htmlspecialchars($_SESSION['user']['username']) ?>)
+                    </a>
+                </li>
+            <?php else: ?>
+                <li>
+                    <a href="login.php" class="<?= $categorie_active === 'connexion' ? 'active-categorie' : '' ?>">
+                        Connexion
+                    </a>
+                </li>
+            <?php endif; ?>
         </ul>
     </nav>
 </header>

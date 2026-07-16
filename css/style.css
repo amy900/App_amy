@@ -288,3 +288,13 @@ header {
     border-radius: 8px;
     margin-bottom: 20px;
 }
+
+
+.logout-link {
+    color: #ff4d4d !important; /* Un rouge discret pour indiquer la sortie */
+    font-weight: bold;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+}

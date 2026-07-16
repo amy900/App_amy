@@ -1,5 +1,14 @@
 <?php
-// modifier.php
+
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header('Location: login.php');
+    exit();
+}
+
+
+
 
 // 1. Connexion et modèles
 require_once 'config/db.php';

@@ -1,4 +1,5 @@
 <?php
+// model/article_model.php
 
 // Récupérer TOUS les articles pour l'accueil et l'administration
 function get_all_articles($db) {
@@ -20,7 +21,7 @@ function get_articles_by_categorie($db, $id_categorie) {
     return $req->fetchAll();
 }
 
-// Récupérer un seul article par son ID 
+// Récupérer un seul article par son ID (Déclaré UNE seule fois)
 function get_article_by_id($db, $id_article) {
     $req = $db->prepare("SELECT a.*, c.libelle AS categorie_nom 
                          FROM Article a 
@@ -41,6 +42,4 @@ function update_article($db, $id, $titre, $contenu, $id_categorie) {
     $req = $db->prepare("UPDATE Article SET titre = ?, contenu = ?, categorie = ? WHERE id = ?");
     $req->execute([$titre, $contenu, $id_categorie, $id]);
 }
-
 ?>
-
